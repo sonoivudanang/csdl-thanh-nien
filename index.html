@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSDL thanh niên Đà Nẵng</title>
+<script>
+  // Chuyển tới trang nhập liệu trên máy chủ Google Apps Script.
+  // Link riêng từng đơn vị: ?donvi=MÃ  (ví dụ ?donvi=XA_HAICHAU)
+  var APP = "https://script.google.com/macros/s/AKfycbzMWJ35uoaFlFABaIuZqWDgc-9walw2I1FMkew6h1LsMubx4F6vu8A_AslYzJpK2Ac/exec";
+  var m = location.search.match(/[?&]donvi=([A-Za-z0-9_]+)/) || location.hash.match(/donvi\/([A-Za-z0-9_]+)/);
+  location.replace(APP + (m ? "?donvi=" + m[1] : ""));
+</script>
+</head>
+<body style="font-family:Times New Roman,serif;padding:24px">
+<p>Đang chuyển tới trang nhập liệu CSDL thanh niên Đà Nẵng…</p>
+<p><a href="https://script.google.com/macros/s/AKfycbzMWJ35uoaFlFABaIuZqWDgc-9walw2I1FMkew6h1LsMubx4F6vu8A_AslYzJpK2Ac/exec">Bấm vào đây nếu trang không tự chuyển</a></p>
+</body>
+</html>
