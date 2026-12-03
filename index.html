@@ -4,16 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CSDL thanh niên Đà Nẵng</title>
-<script>
-  // Chuyển tới trang nhập liệu trên máy chủ Google Apps Script.
-  // Link riêng từng đơn vị: ?donvi=MÃ  (ví dụ ?donvi=XA_HAICHAU)
-  var APP = "https://script.google.com/macros/s/AKfycbzMWJ35uoaFlFABaIuZqWDgc-9walw2I1FMkew6h1LsMubx4F6vu8A_AslYzJpK2Ac/exec";
-  var m = location.search.match(/[?&]donvi=([A-Za-z0-9_]+)/) || location.hash.match(/donvi\/([A-Za-z0-9_]+)/);
-  location.replace(APP + (m ? "?donvi=" + m[1] : ""));
-</script>
+<style>
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(135deg,#0b3d6e,#1f6fb8);color:#fff;display:grid;place-items:center;min-height:100vh}
+  .sp{width:44px;height:44px;border:4px solid rgba(255,255,255,.3);border-top-color:#f4c542;border-radius:50%;animation:r 1s linear infinite;margin:0 auto 16px}
+  @keyframes r{to{transform:rotate(360deg)}}
+  a{color:#f4c542}
+</style>
 </head>
-<body style="font-family:Times New Roman,serif;padding:24px">
-<p>Đang chuyển tới trang nhập liệu CSDL thanh niên Đà Nẵng…</p>
-<p><a href="https://script.google.com/macros/s/AKfycbzMWJ35uoaFlFABaIuZqWDgc-9walw2I1FMkew6h1LsMubx4F6vu8A_AslYzJpK2Ac/exec">Bấm vào đây nếu trang không tự chuyển</a></p>
+<body>
+<div style="text-align:center">
+  <div class="sp"></div>
+  <div>Đang tải CSDL thanh niên Đà Nẵng…</div>
+  <p id="er" style="display:none">Không tải được trang. <a href="https://script.google.com/macros/s/AKfycbzMWJ35uoaFlFABaIuZqWDgc-9walw2I1FMkew6h1LsMubx4F6vu8A_AslYzJpK2Ac/exec">Mở trang dự phòng</a></p>
+</div>
+<script>
+  // Nạp giao diện từ máy chủ Google Apps Script và chạy ngay trên địa chỉ GitHub
+  // (không hiện dòng cảnh báo của Google). Link riêng từng đơn vị: ?donvi=MÃ
+  var API = "https://script.google.com/macros/s/AKfycbzMWJ35uoaFlFABaIuZqWDgc-9walw2I1FMkew6h1LsMubx4F6vu8A_AslYzJpK2Ac/exec";
+  var m = location.search.match(/[?&]donvi=([A-Za-z0-9_]+)/) || location.hash.match(/donvi\/([A-Za-z0-9_]+)/);
+  fetch(API + "?asset=app").then(function (r) { return r.text(); }).then(function (t) {
+    if (t.indexOf("<html") < 0) throw new Error("Nội dung không hợp lệ");
+    var boot = "<script>window.__APP_URL__=" + JSON.stringify(location.origin + location.pathname) + ";window.__START__=" + JSON.stringify(m ? "donvi/" + m[1] : "") + ";<\/script>";
+    document.open(); document.write(t.replace("<head>", "<head>" + boot)); document.close();
+  }).catch(function () { document.getElementById("er").style.display = "block"; });
+</script>
 </body>
 </html>
